@@ -41,12 +41,6 @@ const workingPapers = [
     year: '2025',
   },
   {
-    title: 'Data Center Exposure and Coal Plant Retirement Timelines',
-    authors: 'With Y. Zhang et al.',
-    status: 'Accepted',
-    year: '2025',
-  },
-  {
     title: 'Geopolitical Alliances Shape Foreign Direct Investment Patterns in Energy Transition Minerals',
     authors: 'With Y. Xu et al.',
     status: 'Submitted',
@@ -67,6 +61,13 @@ const workingPapers = [
 ];
 
 const publications = [
+  {
+    title: 'Early evidence links data centre exposure to coal power retirement timelines',
+    authors: 'C. Li, Y. Zhang, Y. Xu, and Y. Lu',
+    venue: 'Nature Climate Change',
+    year: '2026',
+    url: 'https://doi.org/10.1038/s41558-026-02794-8',
+  },
   {
     title: 'Fossil fuel occupations show high transferability across the wider economy',
     authors: 'Q. Huang, C. Li, and Y. Lu',
