@@ -186,10 +186,10 @@ function PaperItem({
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-dark)]"
+          className="mt-3 inline-flex max-w-full items-center gap-2 text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-dark)]"
         >
-          DOI
-          <ExternalIcon />
+          <span className="min-w-0 break-all">{url}</span>
+          <span className="shrink-0"><ExternalIcon /></span>
         </a>
       ) : null}
     </article>
