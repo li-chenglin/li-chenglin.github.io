@@ -239,8 +239,8 @@ export default function Home() {
       case 'home':
         return (
           <div>
-            <section className="site-container profile-section">
-              <div className="profile-layout">
+            <section className="profile-section">
+              <div className="site-container profile-layout">
                 <div className="profile-copy">
                   <p className="profile-lead">
                     I am a Ph.D. candidate in Innovation, Policy and Entrepreneurship at{' '}
@@ -323,6 +323,7 @@ export default function Home() {
                 </div>
 
                 <div className="profile-portrait">
+                  <div className="portrait-print">
                   <Image
                     src={`${basePath}/photo.jpg`}
                     alt="Chenglin Li"
@@ -331,6 +332,7 @@ export default function Home() {
                     priority
                     className="aspect-[4/5] w-full object-cover object-[50%_32%]"
                   />
+                  </div>
                   <h1 className="profile-name font-section">
                     <span className="profile-name-en">Chenglin Li</span>
                   </h1>
@@ -342,9 +344,9 @@ export default function Home() {
               <div className="site-container interests-layout">
               <SectionHeader eyebrow="Research Interests" title="" />
               <div className="interest-list">
-                {researchInterests.map((interest, index) => (
+                {researchInterests.map((interest) => (
                   <article key={interest.title} className="interest-item">
-                    <span aria-hidden="true" className="interest-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span aria-hidden="true" className="interest-mark" />
                     <div className="interest-copy">
                       <h3 className="interest-title text-[1.02rem] sm:text-[1.08rem]">{interest.title}</h3>
                       <p className="mt-2 text-[0.92rem] leading-7 text-[var(--muted)]">{interest.description}</p>
@@ -447,7 +449,7 @@ export default function Home() {
       <nav className="site-nav sticky top-0 z-50" aria-label="Main navigation">
         <div className="site-container nav-inner">
           <p className="site-slogan">Be happy, kind, and strong!</p>
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="nav-tabs hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
             <button
                 key={item.id}
