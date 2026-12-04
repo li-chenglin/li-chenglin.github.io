@@ -173,7 +173,7 @@ function PaperItem({
   return (
     <article className="paper-item">
       <p className="paper-meta">
-        {meta}
+        <span className="meta-highlight">{meta}</span>
         {reprintUrl ? (
           <>
             <span className="normal-case">. In Chinese, Reprinted by </span>
@@ -232,7 +232,7 @@ function TeachingItem({
 }) {
   return (
     <article className="teaching-item">
-      <p className="paper-meta">{term}</p>
+      <p className="paper-meta"><span className="meta-highlight">{term}</span></p>
       <div>
         <h3 className="teaching-title text-[1.12rem] sm:text-[1.22rem]">
           {code}: {title}

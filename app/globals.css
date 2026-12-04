@@ -81,7 +81,7 @@ button { cursor: pointer; }
 }
 .nav-link:hover { background: rgb(255 255 255 / 15%); }
 .nav-link-active, .nav-link-active:hover { background: var(--lime); color: #112366; }
-.menu-toggle { border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; }
+.menu-toggle { color: var(--lime); border: 1px solid currentColor; border-radius: 50%; }
 .mobile-menu { background: var(--blue); box-shadow: 0 10px 16px rgb(2 14 76 / 12%); }
 .mobile-nav-link { padding-inline: 1rem; border-radius: .4rem; }
 .mobile-nav-active { color: var(--lime); text-decoration: underline; text-underline-offset: .35em; }
@@ -158,7 +158,7 @@ button { cursor: pointer; }
   width: min(73%, 14.4rem);
   padding: .35rem;
   background: white;
-  box-shadow: .42rem .45rem 0 rgb(1 19 96 / 40%);
+  box-shadow: .42rem .45rem 0 var(--lime);
   transform: rotate(-4deg);
 }
 .portrait-print img { display: block; }
@@ -199,9 +199,17 @@ button { cursor: pointer; }
 .section-header { align-self: start; }
 .section-header h2, .cv-heading {
   color: var(--blue);
-  font: 600 clamp(2.2rem, 4.25vw, 3.9rem)/.98 var(--display);
-  letter-spacing: -.065em;
+  font: 600 clamp(1.45rem, 1.15rem + .8vw, 1.85rem)/1.15 var(--display);
+  letter-spacing: -.035em;
   text-wrap: balance;
+}
+.section-header h2::after, .cv-heading::after {
+  content: "";
+  display: block;
+  width: 2.15rem;
+  height: .25rem;
+  margin-top: .4rem;
+  background: var(--lime);
 }
 .interest-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
 .interest-item {
@@ -219,19 +227,19 @@ button { cursor: pointer; }
   width: 1.85rem;
   aspect-ratio: 1;
   color: var(--blue);
-  background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 5px);
+  background: repeating-linear-gradient(135deg, currentColor 0 2px, var(--lime) 2px 5px);
   border-radius: 50%;
 }
 .interest-item:nth-child(2) .interest-mark {
-  background: radial-gradient(circle, currentColor 1.5px, transparent 1.7px) 0 0 / 6px 6px;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 1.7px) 0 0 / 6px 6px var(--lime);
   border-radius: 0;
 }
 .interest-item:nth-child(3) .interest-mark {
-  background: repeating-radial-gradient(circle at bottom left, transparent 0 4px, currentColor 4px 6px);
+  background: repeating-radial-gradient(circle at bottom left, var(--lime) 0 4px, currentColor 4px 6px);
   border-radius: 0 100% 0 0;
 }
 .interest-item:nth-child(4) .interest-mark {
-  background: var(--blue);
+  background: repeating-linear-gradient(0deg, var(--blue) 0 2px, var(--lime) 2px 7px);
   clip-path: polygon(0 72%, 25% 72%, 25% 48%, 50% 48%, 50% 24%, 75% 24%, 75% 0, 100% 0, 100% 100%, 0 100%);
   border-radius: 0;
 }
@@ -251,6 +259,11 @@ button { cursor: pointer; }
   font-weight: 600;
 }
 .paper-meta a { text-decoration: underline; text-underline-offset: .2em; }
+.meta-highlight {
+  background: linear-gradient(to top, var(--lime) 0 30%, transparent 30%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .paper-title, .teaching-title {
   font: 500 1.22rem/1.42 var(--display);
   text-wrap: pretty;
@@ -264,6 +277,10 @@ button { cursor: pointer; }
 }
 .paper-links li + li { margin-top: .5rem; }
 .paper-links a:hover, .paper-item > a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.paper-links a:is(:hover, :focus-visible), .paper-item > a:is(:hover, :focus-visible) {
+  background: var(--lime);
+  color: var(--ink);
+}
 .download-link { background: var(--lime); color: #152452; border-radius: 2rem; }
 .download-link:hover { color: white; background: var(--blue); }
 
@@ -291,7 +308,6 @@ button { cursor: pointer; }
   .portrait-stage { padding-block: .9rem; }
   .profile-name { font-size: 1.9rem; margin-top: .45rem; }
   .interest-item { gap: .85rem; }
-  .section-header h2, .cv-heading { font-size: clamp(2.1rem, 8.5vw, 3rem); }
   .archive-page { padding-block: 2.75rem 4rem; }
   .editorial-section + .editorial-section { margin-top: 2.75rem; }
 }
