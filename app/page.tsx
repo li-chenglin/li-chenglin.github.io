@@ -67,6 +67,11 @@ const publications = [
     venue: 'Nature Climate Change 16(12), 1395–1402',
     relatedLinks: [
       { label: 'Featured on the December 2026 cover', href: 'https://www.nature.com/nclimate/volumes/16/issues/12' },
+      {
+        label: 'Invited News & Views commentary',
+        citation: 'A. Pichler. Coal power lives longer next to data centres. Nature Climate Change 16(12), 1353–1354 (2026).',
+        href: 'https://doi.org/10.1038/s41558-026-02769-9',
+      },
       { label: 'Behind the Paper: When Coal Retirement Meets Data Centres', href: 'https://go.nature.com/4C1HPAq' },
     ],
     year: '2026',
@@ -164,7 +169,7 @@ function PaperItem({
   meta: string;
   url?: string;
   reprintUrl?: string;
-  relatedLinks?: { label: string; href: string }[];
+  relatedLinks?: { label: string; href: string; citation?: string }[];
 }) {
   return (
     <article className="paper-item">
@@ -200,9 +205,16 @@ function PaperItem({
       ) : null}
       {relatedLinks && (
         <ul className="mt-3 space-y-1 text-sm text-[var(--accent)]">
-          {relatedLinks.map(({ label, href }) => (
+          {relatedLinks.map(({ label, href, citation }) => (
             <li key={href}>
-              <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-4">{label}</a>
+              {citation && (
+                <p className="leading-relaxed text-[var(--ink)]">
+                  <strong>{label}.</strong> {citation}
+                </p>
+              )}
+              <a href={href} target="_blank" rel="noreferrer" className="break-words underline underline-offset-4">
+                {citation ? href : label}
+              </a>
             </li>
           ))}
         </ul>
