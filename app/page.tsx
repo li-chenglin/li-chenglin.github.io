@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 const navItems = [
   { id: 'home', label: 'About' },
@@ -66,13 +66,12 @@ const publications = [
     authors: 'C. Li, Y. Zhang, Y. Xu, and Y. Lu',
     venue: 'Nature Climate Change 16(12), 1395–1402',
     relatedLinks: [
-      { label: 'Featured on the December 2026 cover', href: 'https://www.nature.com/nclimate/volumes/16/issues/12' },
+      { label: 'Cover Research', href: 'https://www.nature.com/nclimate/volumes/16/issues/12' },
       {
-        label: 'Invited News & Views commentary',
-        citation: 'A. Pichler. Coal power lives longer next to data centres. Nature Climate Change 16(12), 1353–1354 (2026).',
+        label: 'Nature Climate Change News & Views on this paper',
         href: 'https://doi.org/10.1038/s41558-026-02769-9',
       },
-      { label: 'Behind the Paper: When Coal Retirement Meets Data Centres', href: 'https://go.nature.com/4C1HPAq' },
+      { label: 'See Behind the Paper in Springer Nature Research Community', href: 'https://go.nature.com/4C1HPAq' },
     ],
     year: '2026',
     url: 'https://doi.org/10.1038/s41558-026-02794-8',
@@ -169,7 +168,7 @@ function PaperItem({
   meta: string;
   url?: string;
   reprintUrl?: string;
-  relatedLinks?: { label: string; href: string; citation?: string }[];
+  relatedLinks?: { label: string; href: string }[];
 }) {
   return (
     <article className="paper-item">
@@ -204,16 +203,11 @@ function PaperItem({
         </a>
       ) : null}
       {relatedLinks && (
-        <ul className="mt-3 space-y-1 text-sm text-[var(--accent)]">
-          {relatedLinks.map(({ label, href, citation }) => (
+        <ul className="paper-links text-sm text-[var(--accent)]">
+          {relatedLinks.map(({ label, href }) => (
             <li key={href}>
-              {citation && (
-                <p className="leading-relaxed text-[var(--ink)]">
-                  <strong>{label}.</strong> {citation}
-                </p>
-              )}
               <a href={href} target="_blank" rel="noreferrer" className="break-words underline underline-offset-4">
-                {citation ? href : label}
+                {label}
               </a>
             </li>
           ))}
@@ -253,6 +247,7 @@ function TeachingItem({
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [currentPage, setCurrentPage] = useState<PageId>('home');
 
   const selectPage = (page: PageId) => {
@@ -350,15 +345,18 @@ export default function Home() {
                 </div>
 
                 <div className="profile-portrait">
-                  <div className="portrait-print">
-                  <Image
-                    src={`${basePath}/photo.jpg`}
-                    alt="Chenglin Li"
-                    width={720}
-                    height={720}
-                    priority
-                    className="aspect-[4/5] w-full object-cover object-[50%_32%]"
-                  />
+                  <div className="portrait-stage">
+                    <span className="portrait-orbit" aria-hidden="true" />
+                    <div className="portrait-print">
+                      <Image
+                        src={`${basePath}/photo.jpg`}
+                        alt="Chenglin Li"
+                        width={720}
+                        height={900}
+                        priority
+                        className="aspect-[4/5] w-full object-cover object-[50%_32%]"
+                      />
+                    </div>
                   </div>
                   <h1 className="profile-name font-section">
                     <span className="profile-name-en">Chenglin Li</span>
@@ -449,7 +447,7 @@ export default function Home() {
           <div className="site-container archive-page">
             <div className="mb-5 flex items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
               <div>
-                <p className="font-section text-[0.72rem] font-semibold uppercase text-[var(--accent-dark)]">Curriculum Vitae</p>
+                <h1 className="cv-heading">Curriculum Vitae</h1>
               </div>
               <a
                 href={`${basePath}/cv.pdf`}
@@ -474,7 +472,14 @@ export default function Home() {
 
   return (
     <div className="site-shell min-h-screen bg-[var(--background)] text-[var(--ink)]">
-      <nav className="site-nav sticky top-0 z-50" aria-label="Main navigation">
+      <nav className="site-nav sticky top-0 z-50" aria-label="Main navigation"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && isMenuOpen) {
+            setIsMenuOpen(false);
+            menuButton.current?.focus();
+          }
+        }}
+      >
         <div className="site-container nav-inner">
           <p className="site-slogan">Be happy, kind, and strong!</p>
           <div className="nav-tabs hidden items-center gap-1 md:flex">
@@ -493,6 +498,8 @@ export default function Home() {
 
           <button
             type="button"
+            ref={menuButton}
+            aria-controls={isMenuOpen ? "mobile-navigation" : undefined}
             className="menu-toggle grid h-10 w-10 place-items-center md:hidden"
             onClick={() => setIsMenuOpen((open) => !open)}
             aria-label="Toggle navigation"
@@ -514,7 +521,7 @@ export default function Home() {
         </div>
 
         {isMenuOpen && (
-          <div className="mobile-menu px-5 py-4 md:hidden">
+          <div id="mobile-navigation" className="mobile-menu px-5 py-4 md:hidden">
             <div className="mx-auto grid max-w-6xl gap-2">
               {navItems.map((item) => (
                 <button
